@@ -57,3 +57,10 @@
   display: block;
   margin-top: 6px;
 }
+
+.total {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  color: var(--muted);
+}

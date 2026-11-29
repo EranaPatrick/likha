@@ -9,6 +9,7 @@ export default function ArtistsPage() {
     <main className={styles.page}>
       <h1 className={`${styles.title} caps`}>
         Artists [ {artists.length} ]
+        <span className={styles.total}>{artworks.length} works</span>
       </h1>
 
       <ul className={styles.list}>
