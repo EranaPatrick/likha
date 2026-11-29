@@ -57,6 +57,8 @@
   - [x] search year + city too
   - [x] prev / next artist at the bottom of artist pages
   - [x] show artist's mediums on the /artists rows
+  - [x] work count under the /artists heading
+  - [x] footer link back to the feed
 
 ## design notes for myself
 - keep it plain. off white bg, black text, grey captions, no accent colors
