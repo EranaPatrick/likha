@@ -59,6 +59,7 @@
   - [x] show artist's mediums on the /artists rows
   - [x] work count under the /artists heading
   - [x] footer link back to the feed
+  - [x] sort a-z by title
 
 ## design notes for myself
 - keep it plain. off white bg, black text, grey captions, no accent colors
