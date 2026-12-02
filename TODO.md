@@ -60,6 +60,7 @@
   - [x] work count under the /artists heading
   - [x] footer link back to the feed
   - [x] sort a-z by title
+  - [x] click a-z again to flip to z-a
 
 ## design notes for myself
 - keep it plain. off white bg, black text, grey captions, no accent colors
