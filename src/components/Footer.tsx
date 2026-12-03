@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <span className="caps">Likha</span>
-      <span className={styles.note}>Art by independent artists</span>
+      <span className={styles.note}>Art by independent artists [ 2026 ]</span>
       <span className={styles.links}>
         <Link href="/" className={`caps ${styles.link}`}>
           Work
