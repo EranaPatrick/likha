@@ -32,6 +32,7 @@
   - [x] detail panel stacks under the image
   - [x] check header + featured at 360px
 - [x] 404 page
+- [x] sign in link in the footer
 - [ ] deploy somewhere
 - [x] about page needs a real contact thing (placeholder email for now, swap later)
 - [x] artist page: sort their works too?

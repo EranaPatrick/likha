@@ -16,6 +16,9 @@ export default function Footer() {
         <Link href="/about" className={`caps ${styles.link}`}>
           About
         </Link>
+        <Link href="/login" className={`caps ${styles.link}`}>
+          Sign in
+        </Link>
       </span>
     </footer>
   );
