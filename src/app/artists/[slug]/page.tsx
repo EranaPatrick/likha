@@ -15,7 +15,11 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const artist = getArtist(slug);
-  return { title: artist ? `${artist.name} / Likha` : "Likha" };
+  if (!artist) return { title: "Likha" };
+  return {
+    title: `${artist.name} / Likha`,
+    description: artist.bio,
+  };
 }
 
 export default async function ArtistPage({
