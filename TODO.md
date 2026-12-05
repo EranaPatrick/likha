@@ -62,6 +62,7 @@
   - [x] footer link back to the feed
   - [x] sort a-z by title
   - [x] click a-z again to flip to z-a
+  - [x] press / to jump to the search box
 
 ## design notes for myself
 - keep it plain. off white bg, black text, grey captions, no accent colors
