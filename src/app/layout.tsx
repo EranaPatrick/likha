@@ -12,7 +12,7 @@ const sans = Hanken_Grotesk({
 
 export const metadata: Metadata = {
   title: "Likha",
-  description: "Art by independent artists",
+  description: "Browse and inquire about art from independent artists",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
