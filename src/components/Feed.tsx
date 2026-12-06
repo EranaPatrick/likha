@@ -67,7 +67,7 @@ export default function Feed() {
         type="text"
         className={styles.search}
         value={query}
-        placeholder="title, artist or medium"
+        placeholder="title, artist, medium, year, city"
         autoComplete="off"
         onChange={(e) => { setQuery(e.target.value); setOpen(null); }}
         onKeyDown={(e) => {
