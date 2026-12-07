@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BackToTop from "./BackToTop";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -19,6 +20,7 @@ export default function Footer() {
         <Link href="/login" className={`caps ${styles.link}`}>
           Sign in
         </Link>
+        <BackToTop />
       </span>
     </footer>
   );
