@@ -1,7 +1,10 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 
-export const metadata = { title: "Sign in / Likha" };
+export const metadata = {
+  title: "Sign in / Likha",
+  robots: { index: false },
+};
 
 export default function LoginPage() {
   return (
