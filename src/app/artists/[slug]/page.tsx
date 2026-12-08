@@ -41,7 +41,7 @@ export default async function ArtistPage({
       <header className={styles.head}>
         <h1 className={`${styles.name} caps`}>{artist.name}</h1>
         <p className={`${styles.meta} caps`}>
-          {artist.city} / [ {works.length} ] works
+          {artist.city} / [ {works.length} ] {works.length === 1 ? "work" : "works"}
         </p>
         <p className={styles.bio}>{artist.bio}</p>
         <a href="#" className={`${styles.follow} caps`}>

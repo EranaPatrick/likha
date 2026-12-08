@@ -94,7 +94,7 @@ export default function Feed() {
             clear
           </button>
         )}
-        [ {items.length} ] works
+        [ {items.length} ] {items.length === 1 ? "work" : "works"}
       </span>
     </div>
   );
