@@ -1,7 +1,10 @@
 import Link from "next/link";
 import styles from "./page.module.css";
 
-export const metadata = { title: "About / Likha" };
+export const metadata = {
+  title: "About / Likha",
+  description: "What Likha is and how inquiries work",
+};
 
 export default function AboutPage() {
   return (

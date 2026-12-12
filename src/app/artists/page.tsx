@@ -2,7 +2,10 @@ import Link from "next/link";
 import { artists, artworks } from "@/data/artworks";
 import styles from "./page.module.css";
 
-export const metadata = { title: "Artists / Likha" };
+export const metadata = {
+  title: "Artists / Likha",
+  description: "Everyone who has work on Likha",
+};
 
 export default function ArtistsPage() {
   return (

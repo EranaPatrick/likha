@@ -36,6 +36,7 @@
 - [ ] deploy somewhere
 - [x] robots.txt (keep login out)
   - [x] sitemap too
+  - [x] meta descriptions on about + artists
 - [x] about page needs a real contact thing (placeholder email for now, swap later)
 - [x] artist page: sort their works too?
 - [x] keyboard focus outlines (tabbing around had nothing visible)
