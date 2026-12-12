@@ -65,3 +65,8 @@ img {
     transition-duration: 0ms !important;
   }
 }
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
