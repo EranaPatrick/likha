@@ -35,6 +35,7 @@
 - [x] sign in link in the footer
 - [ ] deploy somewhere
 - [x] robots.txt (keep login out)
+  - [x] sitemap too
 - [x] about page needs a real contact thing (placeholder email for now, swap later)
 - [x] artist page: sort their works too?
 - [x] keyboard focus outlines (tabbing around had nothing visible)
