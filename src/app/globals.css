@@ -70,3 +70,8 @@ img {
   background: var(--ink);
   color: var(--paper);
 }
+
+h1,
+h2 {
+  text-wrap: balance;
+}
