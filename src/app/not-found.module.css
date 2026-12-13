@@ -20,3 +20,8 @@
   color: var(--ink);
   text-underline-offset: 3px;
 }
+
+.links {
+  display: flex;
+  gap: 24px;
+}
