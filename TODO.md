@@ -71,6 +71,8 @@
   - [x] little top link in the footer
   - [x] 404 links to artists too
   - [x] about text wraps without lonely last words
+  - [x] tell the browser we're light only (form bits looked off on dark mode)
+  - [ ] stop the grey tap flash on buttons on phones
 
 ## design notes for myself
 - keep it plain. off white bg, black text, grey captions, no accent colors

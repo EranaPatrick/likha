@@ -4,6 +4,7 @@
   --muted: #8b8a85;
   --line: #e2e0da;
   --gutter: 24px;
+  color-scheme: light;
 }
 
 * {
