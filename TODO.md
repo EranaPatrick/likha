@@ -22,7 +22,7 @@
 ## next up (backend, do these in order, no more polish till theyre done)
 - [ ] db: sqlite + prisma
   - [x] install prisma, schema for User, Artist, Artwork
-  - [ ] seed script that loads the current fake data into the db
+  - [x] seed script that loads the current fake data into the db
   - [ ] feed + featured read from the db instead of artworks.ts
   - [ ] artist pages read from the db
   - [ ] delete artworks.ts once nothing uses it
