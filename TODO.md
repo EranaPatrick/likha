@@ -19,14 +19,33 @@
   - [x] open panel from here too
   - [x] artist index page (/artists) listing everyone
 
-## later
-- [ ] db (prob sqlite + prisma first)
-- [ ] auth (placeholder /login page is there), browsing stays public, sign in only to like / follow / inquire
-- [ ] one account type, "i'm an artist" toggle turns on artist profile + uploads
+## next up (backend, do these in order, no more polish till theyre done)
+- [ ] db: sqlite + prisma
+  - [ ] install prisma, schema for User, Artist, Artwork
+  - [ ] seed script that loads the current fake data into the db
+  - [ ] feed + featured read from the db instead of artworks.ts
+  - [ ] artist pages read from the db
+  - [ ] delete artworks.ts once nothing uses it
+- [ ] auth: email + password (auth.js credentials, no google/github keys needed)
+  - [ ] User has email + password hash, sign up + sign in on /login
+  - [ ] session in the header (sign in / my name + sign out)
+  - [ ] browsing stays public, only like / follow / inquire need sign in
 - [ ] likes + follows
-- [ ] inquire button -> message to artist
-- [ ] admin page to pick featured works
-- [ ] artist upload form
+  - [ ] Like + Follow tables
+  - [ ] like button in the panel actually saves, count shows
+  - [ ] follow button on artist pages saves
+  - [ ] most liked sort uses real likes
+- [ ] inquire
+  - [ ] Inquiry table (artwork, from user, message)
+  - [ ] inquire form in the panel
+  - [ ] artist sees their inquiries on a simple /inbox page
+- [ ] "i'm an artist" toggle on the account page -> creates their Artist profile
+- [ ] artist upload form (image file saved to public/uploads for now, title, medium, size, price, year)
+- [ ] admin
+  - [ ] isAdmin flag on User
+  - [ ] /admin page to pick featured works (featured comes from db)
+
+## later
 - [x] mobile pass
   - [x] flow/list toggle on phone
   - [x] detail panel stacks under the image
