@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  artist    Artist?
+  createdAt DateTime @default(now())
+}
+
+model Artist {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  city     String
+  bio      String
+  userId   String?   @unique
+  user     User?     @relation(fields: [userId], references: [id])
+  artworks Artwork[]
+}
+
+model Artwork {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  medium      String
+  size        String
+  description String
+  year        Int
+  price       Int
+  width       Int
+  height      Int
+  image       String
+  featured    Boolean  @default(false)
+  likes       Int      @default(0)
+  artistId    String
+  artist      Artist   @relation(fields: [artistId], references: [id])
+  createdAt   DateTime @default(now())
+}
