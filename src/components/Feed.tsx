@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { artworks, getArtist, formatPrice, type Artwork } from "@/data/artworks";
+import { getArtist, formatPrice, type Artwork } from "@/data/artworks";
 import ArtworkCard from "./ArtworkCard";
 import DetailPanel from "./DetailPanel";
 import { useView } from "./ViewContext";
@@ -13,9 +13,9 @@ type Sort = "newest" | "oldest" | "price" | "priceDesc" | "liked" | "title" | "t
 
 // "Oil on canvas" -> "Oil"
 const mediaOf = (m: string) => m.split(" ")[0];
-const media = Array.from(new Set(artworks.map((a) => mediaOf(a.medium))));
 
-export default function Feed() {
+export default function Feed({ artworks }: { artworks: Artwork[] }) {
+  const media = useMemo(() => Array.from(new Set(artworks.map((a) => mediaOf(a.medium)))), [artworks]);
   const { view } = useView();
   const [sort, setSort] = useState<Sort>("newest");
   const [medium, setMedium] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export default function Feed() {
       } catch {}
       setRestored(true);
     });
-  }, []);
+  }, [media]);
 
   useEffect(() => {
     if (!restored) return;
@@ -57,7 +57,7 @@ export default function Feed() {
     else if (sort === "oldest") copy.sort((a, b) => a.year - b.year);
     else copy.sort((a, b) => b.year - a.year);
     return copy;
-  }, [sort, medium, query]);
+  }, [artworks, sort, medium, query]);
 
   const searchBar = (
     <div className={`${styles.sortBar} caps`}>

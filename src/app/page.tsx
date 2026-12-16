@@ -1,6 +1,12 @@
 import { Suspense } from "react";
 import Featured from "@/components/Featured";
 import Feed from "@/components/Feed";
+import { getArtworks } from "@/lib/queries";
+
+async function FeedData() {
+  const artworks = await getArtworks();
+  return <Feed artworks={artworks} />;
+}
 
 export default function Home() {
   return (
@@ -8,7 +14,9 @@ export default function Home() {
       <Suspense fallback={null}>
         <Featured />
       </Suspense>
-      <Feed />
+      <Suspense fallback={null}>
+        <FeedData />
+      </Suspense>
     </main>
   );
 }
