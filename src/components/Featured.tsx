@@ -1,9 +1,9 @@
-import { featuredArtworks } from "@/data/artworks";
+import { getFeaturedArtworks } from "@/lib/queries";
 import ArtworkCard from "./ArtworkCard";
 import styles from "./Featured.module.css";
 
-export default function Featured() {
-  const items = featuredArtworks();
+export default async function Featured() {
+  const items = await getFeaturedArtworks();
 
   return (
     <section className={styles.featured}>

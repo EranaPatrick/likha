@@ -9,7 +9,9 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "db:setup": "node scripts/setup-db.mjs",
+    "prebuild": "node scripts/setup-db.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
