@@ -18,3 +18,10 @@ export async function getFeaturedArtworks(): Promise<Artwork[]> {
   const all = await getArtworks();
   return all.filter((a) => a.featured);
 }
+
+export async function getArtists() {
+  return db.artist.findMany({
+    orderBy: { name: "asc" },
+    include: { artworks: { select: { medium: true } } },
+  });
+}

@@ -23,7 +23,7 @@
 - [ ] db: sqlite + prisma
   - [x] install prisma, schema for User, Artist, Artwork
   - [x] seed script that loads the current fake data into the db
-  - [ ] feed + featured read from the db instead of artworks.ts
+  - [x] feed + featured read from the db instead of artworks.ts
   - [ ] artist pages read from the db
   - [ ] delete artworks.ts once nothing uses it
 - [ ] auth: email + password (auth.js credentials, no google/github keys needed)
