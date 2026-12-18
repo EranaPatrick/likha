@@ -25,3 +25,14 @@ export async function getArtists() {
     include: { artworks: { select: { medium: true } } },
   });
 }
+
+export async function getArtistBySlug(slug: string) {
+  return db.artist.findUnique({ where: { slug } });
+}
+
+export async function getArtistSlugsAndNames() {
+  return db.artist.findMany({
+    orderBy: { name: "asc" },
+    select: { slug: true, name: true },
+  });
+}

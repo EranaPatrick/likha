@@ -1,12 +1,13 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArtistWorks from "@/components/ArtistWorks";
-import { artists, artworks, getArtist } from "@/data/artworks";
+import {
+  getArtistBySlug,
+  getArtistSlugsAndNames,
+  getArtworks,
+} from "@/lib/queries";
 import styles from "./page.module.css";
-
-export function generateStaticParams() {
-  return artists.map((a) => ({ slug: a.slug }));
-}
 
 export async function generateMetadata({
   params,
@@ -14,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const artist = getArtist(slug);
+  const artist = await getArtistBySlug(slug);
   if (!artist) return { title: "Likha" };
   return {
     title: `${artist.name} / Likha`,
@@ -22,22 +23,23 @@ export async function generateMetadata({
   };
 }
 
-export default async function ArtistPage({
+async function ArtistContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const artist = getArtist(slug);
+  const artist = await getArtistBySlug(slug);
   if (!artist) notFound();
 
-  const works = artworks.filter((a) => a.artist === artist.slug);
+  const artists = await getArtistSlugsAndNames();
+  const works = (await getArtworks()).filter((a) => a.artist === artist.slug);
   const i = artists.findIndex((a) => a.slug === artist.slug);
   const prev = artists[(i - 1 + artists.length) % artists.length];
   const next = artists[(i + 1) % artists.length];
 
   return (
-    <main className={styles.page}>
+    <>
       <header className={styles.head}>
         <h1 className={`${styles.name} caps`}>{artist.name}</h1>
         <p className={`${styles.meta} caps`}>
@@ -55,6 +57,20 @@ export default async function ArtistPage({
         <Link href={`/artists/${prev.slug}`}>[ &lt; ] {prev.name}</Link>
         <Link href={`/artists/${next.slug}`}>{next.name} [ &gt; ]</Link>
       </nav>
+    </>
+  );
+}
+
+export default function ArtistPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <main className={styles.page}>
+      <Suspense fallback={null}>
+        <ArtistContent params={params} />
+      </Suspense>
     </main>
   );
 }
