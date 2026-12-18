@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { artists } from "@/data/artworks";
+import { getArtistSlugsAndNames } from "@/lib/queries";
 
 const base = "https://likha.example";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const artists = await getArtistSlugsAndNames();
   return [
     { url: base },
     { url: `${base}/artists` },
