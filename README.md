@@ -2,7 +2,7 @@
 
 a place to find and ask about art from independent artists. browse without an account, sign in only to like, follow or send an inquiry.
 
-work in progress, hobby project. fake data for now (see `src/data/artworks.ts`), images in `public/art/` are public domain paintings from wikimedia commons.
+work in progress, hobby project. seed data lives in `prisma/seed-data.ts`, images in `public/art/` are public domain paintings from wikimedia commons.
 
 ## run it
 

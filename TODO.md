@@ -20,12 +20,12 @@
   - [x] artist index page (/artists) listing everyone
 
 ## next up (backend, do these in order, no more polish till theyre done)
-- [ ] db: sqlite + prisma
+- [x] db: sqlite + prisma
   - [x] install prisma, schema for User, Artist, Artwork
   - [x] seed script that loads the current fake data into the db
   - [x] feed + featured read from the db instead of artworks.ts
   - [x] artist pages read from the db
-  - [ ] delete artworks.ts once nothing uses it
+  - [x] delete artworks.ts once nothing uses it
 - [ ] auth: email + password (auth.js credentials, no google/github keys needed)
   - [ ] User has email + password hash, sign up + sign in on /login
   - [ ] session in the header (sign in / my name + sign out)
