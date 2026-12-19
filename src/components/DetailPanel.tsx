@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getArtist, formatPrice, type Artwork } from "@/data/artworks";
+import { formatPrice, type Artwork } from "@/lib/art";
 import styles from "./DetailPanel.module.css";
 
 export default function DetailPanel({
@@ -9,7 +9,6 @@ export default function DetailPanel({
   artwork: Artwork;
   onClose: () => void;
 }) {
-  const artist = getArtist(artwork.artist);
 
   return (
     <aside className={styles.panel} aria-label={artwork.title}>
@@ -18,7 +17,7 @@ export default function DetailPanel({
       </button>
       <h2 className={`${styles.title} caps`}>{artwork.title}</h2>
       <Link href={`/artists/${artwork.artist}`} className={`${styles.artist} caps`}>
-        {artist?.name}
+        {artwork.artistName}
       </Link>
       <dl className={styles.facts}>
         <dt className="caps">Medium</dt>
@@ -36,7 +35,7 @@ export default function DetailPanel({
           Like [ {artwork.likes} ]
         </button>
         <button type="button" className={styles.action}>
-          Follow {artist?.name}
+          Follow {artwork.artistName}
         </button>
         <button type="button" className={styles.action}>
           Inquire

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import type { Artwork } from "@/data/artworks";
+import type { Artwork } from "@/lib/art";
 import ArtworkCard from "./ArtworkCard";
 import DetailPanel from "./DetailPanel";
 import styles from "./ArtistWorks.module.css";

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { getArtist, type Artwork } from "@/data/artworks";
+import { type Artwork } from "@/lib/art";
 import styles from "./ArtworkCard.module.css";
 
 export default function ArtworkCard({
@@ -14,7 +14,6 @@ export default function ArtworkCard({
   priority?: boolean;
   onOpen?: (a: Artwork) => void;
 }) {
-  const artist = getArtist(artwork.artist);
 
   return (
     <figure className={styles.card}>
@@ -38,7 +37,7 @@ export default function ArtworkCard({
         <span className={styles.title}>{artwork.title}</span>
         <span className={styles.meta}>
           <Link href={`/artists/${artwork.artist}`} className={styles.artist}>
-            {artist?.name}
+            {artwork.artistName}
           </Link>
           <span className={styles.count}>[ {artwork.likes} ]</span>
         </span>

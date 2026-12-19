@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { artists, artworks } from "../src/data/artworks";
+import { artists, artworks } from "./seed-data";
 
 const db = new PrismaClient();
 

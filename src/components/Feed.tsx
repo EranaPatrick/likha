@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getArtist, formatPrice, type Artwork } from "@/data/artworks";
+import { formatPrice, type Artwork } from "@/lib/art";
 import ArtworkCard from "./ArtworkCard";
 import DetailPanel from "./DetailPanel";
 import { useView } from "./ViewContext";
@@ -47,7 +47,7 @@ export default function Feed({ artworks }: { artworks: Artwork[] }) {
     const copy = artworks.filter(
       (a) =>
         (!medium || mediaOf(a.medium) === medium) &&
-        (!q || a.title.toLowerCase().includes(q) || a.medium.toLowerCase().includes(q) || (getArtist(a.artist)?.name ?? "").toLowerCase().includes(q) || (getArtist(a.artist)?.city ?? "").toLowerCase().includes(q) || String(a.year).includes(q))
+        (!q || a.title.toLowerCase().includes(q) || a.medium.toLowerCase().includes(q) || a.artistName.toLowerCase().includes(q) || a.artistCity.toLowerCase().includes(q) || String(a.year).includes(q))
     );
     if (sort === "price") copy.sort((a, b) => a.price - b.price);
     else if (sort === "priceDesc") copy.sort((a, b) => b.price - a.price);
@@ -159,7 +159,7 @@ export default function Feed({ artworks }: { artworks: Artwork[] }) {
                 {a.title}
               </button>
               <Link href={`/artists/${a.artist}`} className={styles.rowArtist}>
-                {getArtist(a.artist)?.name}
+                {a.artistName}
               </Link>
               <span className={styles.rowMedium}>{a.medium}</span>
               <span className={styles.rowPrice}>{formatPrice(a.price)}</span>
