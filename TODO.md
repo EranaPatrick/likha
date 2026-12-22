@@ -26,10 +26,10 @@
   - [x] feed + featured read from the db instead of artworks.ts
   - [x] artist pages read from the db
   - [x] delete artworks.ts once nothing uses it
-- [ ] auth: email + password (auth.js credentials, no google/github keys needed)
-  - [ ] User has email + password hash, sign up + sign in on /login
-  - [ ] session in the header (sign in / my name + sign out)
-  - [ ] browsing stays public, only like / follow / inquire need sign in
+- [x] auth: email + password (auth.js credentials, no google/github keys needed)
+  - [x] User has email + password hash, sign up + sign in on /login
+  - [x] session in the header (sign in / my name + sign out)
+  - [x] browsing stays public, only like / follow / inquire need sign in
 - [ ] likes + follows
   - [ ] Like + Follow tables
   - [ ] like button in the panel actually saves, count shows
