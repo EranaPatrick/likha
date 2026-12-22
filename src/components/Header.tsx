@@ -1,10 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useView } from "./ViewContext";
 import styles from "./Header.module.css";
 
-export default function Header() {
+export default function Header({ account }: { account: ReactNode }) {
   const { view, setView } = useView();
 
   return (
@@ -33,7 +34,7 @@ export default function Header() {
       <nav className={`${styles.links} caps`}>
         <Link href="/artists">Artists</Link>
         <Link href="/about">About</Link>
-        <Link href="/login">Sign in</Link>
+        {account}
       </nav>
     </header>
   );

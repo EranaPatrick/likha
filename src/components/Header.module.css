@@ -62,3 +62,20 @@
 .views button:hover {
   color: var(--ink);
 }
+
+.links button {
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.links button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

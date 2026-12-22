@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Hanken_Grotesk } from "next/font/google";
 import Header from "@/components/Header";
+import Account from "@/components/Account";
 import Footer from "@/components/Footer";
 import { ViewProvider } from "@/components/ViewContext";
 import "./globals.css";
@@ -20,7 +22,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={sans.variable}>
       <body>
         <ViewProvider>
-          <Header />
+          <Header
+            account={
+              <Suspense fallback={null}>
+                <Account />
+              </Suspense>
+            }
+          />
           {children}
           <Footer />
         </ViewProvider>
