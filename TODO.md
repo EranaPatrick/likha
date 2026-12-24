@@ -31,7 +31,7 @@
   - [x] session in the header (sign in / my name + sign out)
   - [x] browsing stays public, only like / follow / inquire need sign in
 - [ ] likes + follows
-  - [ ] Like + Follow tables
+  - [x] Like + Follow tables
   - [ ] like button in the panel actually saves, count shows
   - [ ] follow button on artist pages saves
   - [ ] most liked sort uses real likes

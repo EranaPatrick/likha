@@ -8,23 +8,26 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  password  String?
-  artist    Artist?
-  createdAt DateTime @default(now())
+  id         String   @id @default(cuid())
+  email      String   @unique
+  name       String?
+  password   String?
+  artist     Artist?
+  likedWorks Like[]
+  following  Follow[]
+  createdAt  DateTime @default(now())
 }
 
 model Artist {
-  id       String    @id @default(cuid())
-  slug     String    @unique
-  name     String
-  city     String
-  bio      String
-  userId   String?   @unique
-  user     User?     @relation(fields: [userId], references: [id])
-  artworks Artwork[]
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  city      String
+  bio       String
+  userId    String?   @unique
+  user      User?     @relation(fields: [userId], references: [id])
+  artworks  Artwork[]
+  followers Follow[]
 }
 
 model Artwork {
@@ -43,5 +46,26 @@ model Artwork {
   likes       Int      @default(0)
   artistId    String
   artist      Artist   @relation(fields: [artistId], references: [id])
+  likedBy     Like[]
   createdAt   DateTime @default(now())
+}
+
+model Like {
+  userId    String
+  artworkId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork   Artwork  @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, artworkId])
+}
+
+model Follow {
+  userId    String
+  artistId  String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artist    Artist   @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, artistId])
 }
