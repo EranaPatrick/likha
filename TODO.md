@@ -32,7 +32,7 @@
   - [x] browsing stays public, only like / follow / inquire need sign in
 - [ ] likes + follows
   - [x] Like + Follow tables
-  - [ ] like button in the panel actually saves, count shows
+  - [x] like button in the panel actually saves, count shows
   - [ ] follow button on artist pages saves
   - [ ] most liked sort uses real likes
 - [ ] inquire

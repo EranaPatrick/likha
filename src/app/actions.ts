@@ -33,3 +33,17 @@ export async function toggleLike(
   });
   return { liked: true, likes: a.likes };
 }
+
+export async function getLikeState(
+  artworkId: string,
+): Promise<{ signedIn: boolean; liked: boolean; likes: number }> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  const a = await db.artwork.findUnique({ where: { id: artworkId }, select: { likes: true } });
+  const likes = a?.likes ?? 0;
+  if (!userId) return { signedIn: false, liked: false, likes };
+  const row = await db.like.findUnique({
+    where: { userId_artworkId: { userId, artworkId } },
+  });
+  return { signedIn: true, liked: !!row, likes };
+}
