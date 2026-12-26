@@ -33,7 +33,7 @@
 - [ ] likes + follows
   - [x] Like + Follow tables
   - [x] like button in the panel actually saves, count shows
-  - [ ] follow button on artist pages saves
+  - [x] follow button on artist pages saves
   - [ ] most liked sort uses real likes
 - [ ] inquire
   - [ ] Inquiry table (artwork, from user, message)

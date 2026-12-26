@@ -47,3 +47,32 @@ export async function getLikeState(
   });
   return { signedIn: true, liked: !!row, likes };
 }
+
+export async function toggleFollow(
+  artistId: string,
+): Promise<{ following: boolean } | null> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return null;
+
+  const key = { userId_artistId: { userId, artistId } };
+  const existing = await db.follow.findUnique({ where: key });
+  if (existing) {
+    await db.follow.delete({ where: key });
+    return { following: false };
+  }
+  await db.follow.create({ data: { userId, artistId } });
+  return { following: true };
+}
+
+export async function getFollowState(
+  artistId: string,
+): Promise<{ signedIn: boolean; following: boolean }> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return { signedIn: false, following: false };
+  const row = await db.follow.findUnique({
+    where: { userId_artistId: { userId, artistId } },
+  });
+  return { signedIn: true, following: !!row };
+}

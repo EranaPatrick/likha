@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArtistWorks from "@/components/ArtistWorks";
+import FollowButton from "@/components/FollowButton";
 import {
   getArtistBySlug,
   getArtistSlugsAndNames,
@@ -46,9 +47,7 @@ async function ArtistContent({
           {artist.city} / [ {works.length} ] {works.length === 1 ? "work" : "works"}
         </p>
         <p className={styles.bio}>{artist.bio}</p>
-        <a href="#" className={`${styles.follow} caps`}>
-          Follow
-        </a>
+        <FollowButton artistId={artist.id} />
       </header>
 
       <ArtistWorks works={works} />
