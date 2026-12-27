@@ -4,13 +4,23 @@ import type { Artwork } from "@/lib/art";
 // same shape the ui already uses (artist = slug)
 export async function getArtworks(): Promise<Artwork[]> {
   const rows = await db.artwork.findMany({
-    include: { artist: { select: { slug: true, name: true, city: true } } },
+    include: {
+      artist: { select: { slug: true, name: true, city: true } },
+      _count: { select: { likedBy: true } },
+    },
     orderBy: { year: "desc" },
   });
-  return rows.map(({ artist, createdAt, artistId, ...w }) => {
+  return rows.map(({ artist, createdAt, artistId, _count, ...w }) => {
     void createdAt;
     void artistId;
-    return { ...w, artist: artist.slug, artistName: artist.name, artistCity: artist.city };
+    // likes = real rows in the Like table
+    return {
+      ...w,
+      likes: _count.likedBy,
+      artist: artist.slug,
+      artistName: artist.name,
+      artistCity: artist.city,
+    };
   });
 }
 
