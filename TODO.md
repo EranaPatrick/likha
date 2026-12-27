@@ -30,11 +30,11 @@
   - [x] User has email + password hash, sign up + sign in on /login
   - [x] session in the header (sign in / my name + sign out)
   - [x] browsing stays public, only like / follow / inquire need sign in
-- [ ] likes + follows
+- [x] likes + follows
   - [x] Like + Follow tables
   - [x] like button in the panel actually saves, count shows
   - [x] follow button on artist pages saves
-  - [ ] most liked sort uses real likes
+  - [x] most liked sort uses real likes
 - [ ] inquire
   - [ ] Inquiry table (artwork, from user, message)
   - [ ] inquire form in the panel

@@ -43,7 +43,6 @@ model Artwork {
   height      Int
   image       String
   featured    Boolean  @default(false)
-  likes       Int      @default(0)
   artistId    String
   artist      Artist   @relation(fields: [artistId], references: [id])
   likedBy     Like[]

@@ -25,7 +25,6 @@ async function main() {
       height: w.height,
       image: w.image,
       featured: w.featured,
-      likes: w.likes,
       artistId: artist.id,
     };
     await db.artwork.upsert({
