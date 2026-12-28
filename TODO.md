@@ -36,7 +36,7 @@
   - [x] follow button on artist pages saves
   - [x] most liked sort uses real likes
 - [ ] inquire
-  - [ ] Inquiry table (artwork, from user, message)
+  - [x] Inquiry table (artwork, from user, message)
   - [ ] inquire form in the panel
   - [ ] artist sees their inquiries on a simple /inbox page
 - [ ] "i'm an artist" toggle on the account page -> creates their Artist profile

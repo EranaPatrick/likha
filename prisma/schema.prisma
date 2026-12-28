@@ -15,6 +15,7 @@ model User {
   artist     Artist?
   likedWorks Like[]
   following  Follow[]
+  inquiries  Inquiry[]
   createdAt  DateTime @default(now())
 }
 
@@ -46,6 +47,7 @@ model Artwork {
   artistId    String
   artist      Artist   @relation(fields: [artistId], references: [id])
   likedBy     Like[]
+  inquiries   Inquiry[]
   createdAt   DateTime @default(now())
 }
 
@@ -67,4 +69,14 @@ model Follow {
   createdAt DateTime @default(now())
 
   @@id([userId, artistId])
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  message   String
+  userId    String
+  artworkId String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artwork   Artwork  @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
 }
