@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getLikeState, toggleLike } from "@/app/actions";
+import { getLikeState, sendInquiry, toggleLike } from "@/app/actions";
 import { formatPrice, type Artwork } from "@/lib/art";
 import styles from "./DetailPanel.module.css";
 
@@ -19,11 +19,19 @@ export default function DetailPanel({
   const [liked, setLiked] = useState(false);
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [pending, start] = useTransition();
+  const [asking, setAsking] = useState(false);
+  const [message, setMessage] = useState("");
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let live = true;
     setLikes(artwork.likes);
     setLiked(false);
+    setAsking(false);
+    setMessage("");
+    setSent(false);
+    setError("");
     getLikeState(artwork.id).then((s) => {
       if (!live) return;
       setSignedIn(s.signedIn);
@@ -48,6 +56,29 @@ export default function DetailPanel({
       }
       setLiked(r.liked);
       setLikes(r.likes);
+    });
+  }
+
+  function inquire() {
+    if (signedIn === false) {
+      router.push("/login");
+      return;
+    }
+    setAsking(true);
+  }
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    start(async () => {
+      const r = await sendInquiry(artwork.id, message);
+      if (!r.ok) {
+        setError(r.error);
+        return;
+      }
+      setSent(true);
+      setAsking(false);
+      setMessage("");
     });
   }
 
@@ -78,10 +109,36 @@ export default function DetailPanel({
         <button type="button" className={styles.action}>
           Follow {artwork.artistName}
         </button>
-        <button type="button" className={styles.action}>
+        <button type="button" className={styles.action} onClick={inquire}>
           Inquire
         </button>
       </div>
+      {sent && <p className={styles.note}>Sent. The artist will see it in their inbox.</p>}
+      {asking && (
+        <form className={styles.inquiry} onSubmit={submit}>
+          <label className={`${styles.label} caps`} htmlFor="inquiry-msg">
+            Message to {artwork.artistName}
+          </label>
+          <textarea
+            id="inquiry-msg"
+            className={styles.textarea}
+            rows={3}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            maxLength={1000}
+            required
+          />
+          {error && <p className={styles.note}>{error}</p>}
+          <div className={`${styles.actions} caps`}>
+            <button type="submit" className={styles.action} disabled={pending}>
+              Send
+            </button>
+            <button type="button" className={styles.action} onClick={() => setAsking(false)}>
+              Cancel
+            </button>
+          </div>
+        </form>
+      )}
       {signedIn !== true && <p className={styles.note}>Sign in to like, follow or inquire.</p>}
     </aside>
   );

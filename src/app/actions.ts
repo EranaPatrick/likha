@@ -61,3 +61,22 @@ export async function getFollowState(
   });
   return { signedIn: true, following: !!row };
 }
+
+export async function sendInquiry(
+  artworkId: string,
+  message: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false, error: "Sign in first." };
+
+  const text = message.trim();
+  if (text.length < 5) return { ok: false, error: "Write a bit more." };
+  if (text.length > 1000) return { ok: false, error: "Too long, keep it under 1000." };
+
+  const art = await db.artwork.findUnique({ where: { id: artworkId }, select: { id: true } });
+  if (!art) return { ok: false, error: "Artwork not found." };
+
+  await db.inquiry.create({ data: { userId, artworkId, message: text } });
+  return { ok: true };
+}
