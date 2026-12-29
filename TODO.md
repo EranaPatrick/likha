@@ -35,10 +35,10 @@
   - [x] like button in the panel actually saves, count shows
   - [x] follow button on artist pages saves
   - [x] most liked sort uses real likes
-- [ ] inquire
+- [x] inquire
   - [x] Inquiry table (artwork, from user, message)
   - [x] inquire form in the panel
-  - [ ] artist sees their inquiries on a simple /inbox page
+  - [x] artist sees their inquiries on a simple /inbox page
 - [ ] "i'm an artist" toggle on the account page -> creates their Artist profile
 - [ ] artist upload form (image file saved to public/uploads for now, title, medium, size, price, year)
 - [ ] admin
