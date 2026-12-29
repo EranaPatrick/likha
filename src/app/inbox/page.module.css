@@ -1,0 +1,57 @@
+.page {
+  padding: 80px var(--gutter) 160px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.empty {
+  color: var(--muted);
+  max-width: 44ch;
+  margin: 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  max-width: 720px;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+.meta span:last-child {
+  color: var(--muted);
+}
+
+.message {
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.from {
+  margin: 0;
+  color: var(--muted);
+}
+
+.from a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

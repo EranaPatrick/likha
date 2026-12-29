@@ -46,3 +46,17 @@ export async function getArtistSlugsAndNames() {
     select: { slug: true, name: true },
   });
 }
+
+export async function getInboxForUser(userId: string) {
+  return db.inquiry.findMany({
+    where: { artwork: { artist: { userId } } },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      message: true,
+      createdAt: true,
+      user: { select: { name: true, email: true } },
+      artwork: { select: { title: true, slug: true } },
+    },
+  });
+}
