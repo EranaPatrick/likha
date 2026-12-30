@@ -80,3 +80,37 @@ export async function sendInquiry(
   await db.inquiry.create({ data: { userId, artworkId, message: text } });
   return { ok: true };
 }
+
+function slugify(s: string) {
+  return s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export async function enableArtistProfile(): Promise<{ ok: boolean }> {
+  const session = await auth();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false };
+
+  const user = await db.user.findUnique({
+    where: { id: userId },
+    include: { artist: true },
+  });
+  if (!user) return { ok: false };
+  if (user.artist) return { ok: true };
+
+  const name = user.name || user.email.split("@")[0];
+  const base = slugify(name) || "artist";
+  let slug = base;
+  let n = 2;
+  while (await db.artist.findUnique({ where: { slug } })) {
+    slug = `${base}-${n++}`;
+  }
+
+  await db.artist.create({
+    data: { slug, name, city: "", bio: "", userId },
+  });
+  return { ok: true };
+}
