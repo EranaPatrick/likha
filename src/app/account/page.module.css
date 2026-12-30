@@ -1,0 +1,25 @@
+.page {
+  padding: 80px var(--gutter) 160px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.block {
+  max-width: 520px;
+  margin: 0 0 48px;
+}
+
+.label {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.value {
+  margin: 0;
+}

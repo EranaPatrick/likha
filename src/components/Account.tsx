@@ -22,7 +22,7 @@ export default async function Account() {
   return (
     <>
       {artist && <Link href="/inbox">Inbox</Link>}
-      <span>{first}</span>
+      <Link href="/account">{first}</Link>
       <form action={out}>
         <button type="submit">Sign out</button>
       </form>
