@@ -47,6 +47,8 @@ async function AccountBody() {
         {user.artist ? (
           <p className={styles.value}>
             <Link href={`/artists/${user.artist.slug}`}>View your page</Link>
+            {" / "}
+            <Link href="/upload">Upload work</Link>
           </p>
         ) : (
           <form action={becomeArtist}>
