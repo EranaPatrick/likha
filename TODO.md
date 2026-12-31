@@ -40,7 +40,7 @@
   - [x] inquire form in the panel
   - [x] artist sees their inquiries on a simple /inbox page
 - [x] "i'm an artist" toggle on the account page -> creates their Artist profile
-- [ ] artist upload form (image file saved to public/uploads for now, title, medium, size, price, year)
+- [x] artist upload form (image file saved to public/uploads for now, title, medium, size, price, year)
 - [ ] admin
   - [ ] isAdmin flag on User
   - [ ] /admin page to pick featured works (featured comes from db)

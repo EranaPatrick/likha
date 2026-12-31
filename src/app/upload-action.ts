@@ -3,6 +3,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomBytes } from "node:crypto";
+import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 
@@ -79,5 +80,7 @@ export async function uploadArtwork(
       artistId: artist.id,
     },
   });
+  revalidatePath("/");
+  revalidatePath(`/artists/${artist.slug}`);
   return { slug };
 }
