@@ -42,7 +42,7 @@
 - [x] "i'm an artist" toggle on the account page -> creates their Artist profile
 - [x] artist upload form (image file saved to public/uploads for now, title, medium, size, price, year)
 - [ ] admin
-  - [ ] isAdmin flag on User
+  - [x] isAdmin flag on User
   - [ ] /admin page to pick featured works (featured comes from db)
 
 ## later
