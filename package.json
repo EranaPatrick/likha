@@ -11,6 +11,7 @@
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
     "db:setup": "node scripts/setup-db.mjs",
+    "make-admin": "node scripts/make-admin.mjs",
     "prebuild": "node scripts/setup-db.mjs"
   },
   "dependencies": {
